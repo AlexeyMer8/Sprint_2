@@ -1,7 +1,7 @@
 class PointsForPlace():
-    points = 0
-
-    def get_points_for_place(self, place):
+    @staticmethod
+    def get_points_for_place(place):
+        points = 0
         if place > 100:
             print('Баллы начисляются только первым 100 участникам')
         elif place < 1:
@@ -12,9 +12,9 @@ class PointsForPlace():
 
 
 class PointsForMeters():
-    points = 0
-
-    def get_points_for_meters(self, meters):
+    @staticmethod
+    def get_points_for_meters(meters):
+        points = 0
         if meters < 0 :
             print('Количество метров не может быть отрицательным')
         else:
@@ -23,10 +23,9 @@ class PointsForMeters():
 
 
 class TotalPoints(PointsForPlace, PointsForMeters):
-    points = 0
-
-    def get_total_points(self, meters, place):
-        total = get_points_for_place + get_points_for_meters
+    @staticmethod
+    def get_total_points(meters, place):
+        total = PointsForMeters.get_points_for_meters(meters) + PointsForPlace.get_points_for_place(place)
         return total
 
 
@@ -39,4 +38,4 @@ print(points_for_meters.get_points_for_meters(10))
 total_points = TotalPoints()
 print(total_points.get_points_for_place(10))
 print(total_points.get_points_for_meters(10))
-print(total_points.get_total_points(100, 10)) 
+print(total_points.get_total_points(100, 10))
